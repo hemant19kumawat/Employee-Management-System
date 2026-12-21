@@ -1,106 +1,71 @@
-import React, { useState,useEffect } from "react";
-import {
-  useNavigate,
-  useParams
-} from "react-router-dom";
+import React, { useState, useEffect } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 
 import MainLayout from "../../layouts/MainLayout";
-import { getEmployee,updateEmployee } from "../../services/employeeService";
+import { getEmployee, updateEmployee } from "../../services/employeeService";
 
 function EditEmp() {
-
   const { id } = useParams();
 
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
-  name: "",
-  email: "",
-  contact: "",
-  department: "",
-  designation: "",
-  salary: ""
-  })
+    name: "",
+    email: "",
+    contact: "",
+    department: "",
+    designation: "",
+    salary: "",
+  });
 
   useEffect(() => {
-  loadEmployee();
-}, []);
+    loadEmployee();
+  }, [id]);
 
-const loadEmployee = async () => {
+  const loadEmployee = async () => {
+    try {
+      const response = await getEmployee(id);
 
-  try {
+      setFormData(response.data.emp);
+    } catch (error) {
+      console.error("Edit Employee Error:", error);
 
-    const response = await getEmployee(id);
-
-    setFormData(response.data);
-
-  } catch (error) {
-
-    console.log(error);
-
-  }
-
-};
-
-
-
-  const handleChange = (e) => {
-
-    setFormData({
-
-      ...formData,
-
-      [e.target.name]: e.target.value
-
-    });
-
+      alert(error.response?.data?.message || "Failed to load employee");
+    }
   };
 
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
 
- const handleSubmit = async (e) => {
+      [e.target.name]: e.target.value,
+    });
+  };
 
-  e.preventDefault();
+  const handleSubmit = async (e) => {
+    e.preventDefault();
 
-  try {
+    try {
+      await updateEmployee(id, formData);
 
-    await updateEmployee(id, formData);
+      alert("Employee updated successfully");
 
-    alert("Employee updated successfully");
+      navigate("/employees");
+    } catch (error) {
+      console.log(error);
 
-    navigate("/employees");
-
-  } catch (error) {
-
-    console.log(error);
-
-    alert(
-      error.response?.data?.message || "Failed to update employee"
-    );
-
-  }
-};
-
+      alert(error.response?.data?.message || "Failed to update employee");
+    }
+  };
 
   return (
     <MainLayout>
-
-      <h1 className="text-2xl font-bold mb-6">
-        Edit Employee
-      </h1>
-
+      <h1 className="text-2xl font-bold mb-6">Edit Employee</h1>
 
       <div className="bg-white p-6 rounded-xl shadow-sm">
-
-        <form
-          onSubmit={handleSubmit}
-          className="grid grid-cols-2 gap-5"
-        >
-
+        <form onSubmit={handleSubmit} className="grid grid-cols-2 gap-5">
           <div>
-
-            <label className="block mb-2">
-              Name
-            </label>
+            <label className="block mb-2">Name</label>
 
             <input
               name="name"
@@ -108,15 +73,10 @@ const loadEmployee = async () => {
               onChange={handleChange}
               className="w-full border p-3 rounded-lg"
             />
-
           </div>
 
-
           <div>
-
-            <label className="block mb-2">
-              Email
-            </label>
+            <label className="block mb-2">Email</label>
 
             <input
               name="email"
@@ -124,15 +84,10 @@ const loadEmployee = async () => {
               onChange={handleChange}
               className="w-full border p-3 rounded-lg"
             />
-
           </div>
 
-
           <div>
-
-            <label className="block mb-2">
-              Contact
-            </label>
+            <label className="block mb-2">Contact</label>
 
             <input
               name="contact"
@@ -140,15 +95,10 @@ const loadEmployee = async () => {
               onChange={handleChange}
               className="w-full border p-3 rounded-lg"
             />
-
           </div>
 
-
           <div>
-
-            <label className="block mb-2">
-              Department
-            </label>
+            <label className="block mb-2">Department</label>
 
             <select
               name="department"
@@ -156,33 +106,18 @@ const loadEmployee = async () => {
               onChange={handleChange}
               className="w-full border p-3 rounded-lg"
             >
+              <option value="IT">IT</option>
 
-              <option value="IT">
-                IT
-              </option>
+              <option value="HR">HR</option>
 
-              <option value="HR">
-                HR
-              </option>
+              <option value="Finance">Finance</option>
 
-              <option value="Finance">
-                Finance
-              </option>
-
-              <option value="Marketing">
-                Marketing
-              </option>
-
+              <option value="Marketing">Marketing</option>
             </select>
-
           </div>
 
-
           <div>
-
-            <label className="block mb-2">
-              Designation
-            </label>
+            <label className="block mb-2">Designation</label>
 
             <input
               name="designation"
@@ -190,15 +125,10 @@ const loadEmployee = async () => {
               onChange={handleChange}
               className="w-full border p-3 rounded-lg"
             />
-
           </div>
 
-
           <div>
-
-            <label className="block mb-2">
-              Salary
-            </label>
+            <label className="block mb-2">Salary</label>
 
             <input
               name="salary"
@@ -206,25 +136,18 @@ const loadEmployee = async () => {
               onChange={handleChange}
               className="w-full border p-3 rounded-lg"
             />
-
           </div>
 
-
           <div className="col-span-2">
-
             <button
               type="submit"
               className="bg-purple-600 text-white px-6 py-3 rounded-lg"
             >
               Update Employee
             </button>
-
           </div>
-
         </form>
-
       </div>
-
     </MainLayout>
   );
 }

@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import MainLayout from "../../layouts/MainLayout";
-import { getEmployee, deleteEmployee as deleteEmployeeApi } from "../../services/employeeService";
-
+import {
+  getEmployee,
+  deleteEmployee as deleteEmployeeApi,
+} from "../../services/employeeService";
 
 function ViewEmp() {
   const { id } = useParams();
@@ -10,17 +12,20 @@ function ViewEmp() {
   const navigate = useNavigate();
 
   const [employee, setEmployee] = useState(null);
-  
-    useEffect(() => {
-      loadEmployee();
-    }, []);
+
+  useEffect(() => {
+    loadEmployee();
+  }, [id]);
 
   const loadEmployee = async () => {
     try {
       const response = await getEmployee(id);
-      setEmployee(response.data);
+
+      setEmployee(response.data.emp);
     } catch (error) {
-      console.log(error);
+      console.error("View Employee Error:", error);
+
+      alert(error.response?.data?.message || "Failed to load employee");
     }
   };
 
@@ -33,34 +38,26 @@ function ViewEmp() {
   }
 
   const deleteHandler = async () => {
-
-  const confirmDelete = window.confirm(
-    "Are you sure you want to delete this employee?"
-  );
-
-  if (!confirmDelete) {
-    return;
-  }
-
-  try {
-
-    await deleteEmployeeApi(id);
-
-    alert("Employee deleted successfully");
-
-    navigate("/employees");
-
-  } catch (error) {
-
-    console.log(error);
-
-    alert(
-      error.response?.data?.message ||
-      "Failed to delete employee"
+    const confirmDelete = window.confirm(
+      "Are you sure you want to delete this employee?",
     );
 
-  }
-};
+    if (!confirmDelete) {
+      return;
+    }
+
+    try {
+      await deleteEmployeeApi(id);
+
+      alert("Employee deleted successfully");
+
+      navigate("/employees");
+    } catch (error) {
+      console.log(error);
+
+      alert(error.response?.data?.message || "Failed to delete employee");
+    }
+  };
 
   return (
     <MainLayout>
