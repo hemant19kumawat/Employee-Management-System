@@ -5,6 +5,8 @@ const userRouter = require("./routes/userRoutes");
 const dashboardRoutes = require("./routes/dashboardRoutes");
 const cors = require("cors");
 const cookieParser = require("cookie-parser");
+const dns = require("node:dns");
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
 require("dotenv").config();
 
@@ -16,11 +18,10 @@ connectDB();
 // CORS
 app.use(
   cors({
-    origin: "http://localhost:5174", // change link according frontend link
+    origin: process.env.CLIENT_URL || "http://localhost:5173",
     credentials: true,
   }),
 );
-
 // Middleware
 app.use(cookieParser());
 app.use(express.json());
@@ -40,6 +41,8 @@ app.get("/", (req, res) => {
 });
 
 // Start server
-app.listen(process.env.port, () => {
-  console.log(`This server is running on port ${process.env.port}`);
+const PORT = process.env.PORT || process.env.port || 6060;
+
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Server running on port ${PORT}`);
 });
