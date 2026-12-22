@@ -18,7 +18,9 @@ connectDB();
 // CORS
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    origin:
+      process.env.CLIENT_URL ||
+      "https://employee-management-system-oj38m9s78-me-f298.vercel.app",
     credentials: true,
   }),
 );
