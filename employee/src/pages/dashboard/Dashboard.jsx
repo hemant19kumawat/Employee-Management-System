@@ -1,7 +1,7 @@
 import React from "react";
 import MainLayout from "../../layouts/MainLayout";
 import { useEffect, useState } from "react";
-import axios from "axios";
+import { api } from "/Employee-MS/employee/src/services/api";
 
 function Dashboard() {
   const [dashboard, setDashboard] = useState(null);
@@ -12,7 +12,7 @@ function Dashboard() {
     try {
       setLoading(true);
       setError("");
-      const response = await axios.get("api/dashboard");
+      const response = await api.get("api/dashboard");
 
       setDashboard(response.data);
     } catch (error) {
@@ -36,7 +36,7 @@ function Dashboard() {
     return <div>Loading...</div>;
   }
   if (error) {
-    return <div classname="p-6 text-red-500">Dashboard Error:{error}</div>;
+    return <div className="p-6 text-red-500">Dashboard Error:{error}</div>;
   }
 
   return (
