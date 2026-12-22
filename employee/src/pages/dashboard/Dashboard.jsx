@@ -4,28 +4,26 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 
 function Dashboard() {
-  
   const [dashboard, setDashboard] = useState(null);
-  const [loading,setLoading] = useState(true);
-  const [error,setError] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   const fetchDashboardData = async () => {
     try {
       setLoading(true);
       setError("");
-      const response = await axios.get("http://localhost:6060/api/dashboard");
+      const response = await axios.get("api/dashboard");
 
       setDashboard(response.data);
     } catch (error) {
-      console.error("Dashboard APi Error:",error);
+      console.error("Dashboard APi Error:", error);
 
       setError(
         error.response?.data?.message ||
-        error.message ||
-        "Failed to load dashboard"
+          error.message ||
+          "Failed to load dashboard",
       );
-    }
-    finally {
+    } finally {
       setLoading(false);
     }
   };
@@ -37,12 +35,8 @@ function Dashboard() {
   if (loading) {
     return <div>Loading...</div>;
   }
-  if (error){
-    return (
-      <div classname="p-6 text-red-500">
-        Dashboard Error:{error}
-      </div>
-    )
+  if (error) {
+    return <div classname="p-6 text-red-500">Dashboard Error:{error}</div>;
   }
 
   return (
