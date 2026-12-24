@@ -16,14 +16,24 @@ const app = express();
 connectDB();
 
 // CORS
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://employee-management-system-me-f298.vercel.app",
+];
+
 app.use(
   cors({
-    origin:
-      process.env.CLIENT_URL ||
-      "https://employee-management-system-oj38m9s78-me-f298.vercel.app",
+    origin: function (origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+
+      return callback(new Error("CORS not allowed"));
+    },
     credentials: true,
   }),
 );
+
 // Middleware
 app.use(cookieParser());
 app.use(express.json());
