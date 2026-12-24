@@ -18,8 +18,10 @@ connectDB();
 // CORS
 const allowedOrigins = [
   "http://localhost:5173",
+  "https://employee-management-system-ashy-one.vercel.app",
   "https://employee-management-system-me-f298.vercel.app",
-];
+  process.env.CLIENT_URL?.trim(),
+].filter(Boolean);
 
 app.use(
   cors({
@@ -28,7 +30,8 @@ app.use(
         return callback(null, true);
       }
 
-      return callback(new Error("CORS not allowed"));
+      console.log("Blocked CORS origin:", origin);
+      return callback(null, false);
     },
     credentials: true,
   }),
