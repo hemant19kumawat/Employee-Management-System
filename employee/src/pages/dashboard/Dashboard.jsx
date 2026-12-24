@@ -12,7 +12,7 @@ function Dashboard() {
     try {
       setLoading(true);
       setError("");
-      const response = await api.get("api/dashboard");
+      const response = await api.get("/api/dashboard");
 
       setDashboard(response.data);
     } catch (error) {
